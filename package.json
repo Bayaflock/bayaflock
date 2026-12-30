@@ -1,0 +1,10 @@
+{
+  "name": "bayaflock-map",
+  "version": "0.1.0",
+  "description": "A small code map that keeps AI coding agents on task and catches made-up code",
+  "type": "module",
+  "bin": { "bayaflock-map": "map.mjs" },
+  "files": ["map.mjs", "usage.mjs"],
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
