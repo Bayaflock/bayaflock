@@ -24,6 +24,15 @@ const kinds = [
   [/\.rb$/, [re(`^\\s*(?:def|class|module)\\s+(?:self\\.)?${word}`)]], [/\.sql$/i, [/^\s*create\s+(?:table|view|index|unique\s+index)\s+(?:if\s+not\s+exists\s+)?["`[]?(\w+)/i]],
   [/\.(php|java|cs|kt|swift|rs|dart|scala)$/, [re(`^\\s*(?:(?:pub(?:\\([^)]*\\))?|public|private|protected|internal|static|final|abstract|async|override|open|sealed|data|partial|unsafe)\\s+)*(?:function|fn|func|fun|class|struct|enum|trait|interface|record|mod|protocol)\\s+&?${word}`)]],
 ];
+/** Names that one pattern for each line cannot see: methods of a class, also with values on several lines, and several names in one export. */
+const mods = '(?:(?:public|private|protected|static|async|override|readonly|get|set)\\s+)*', notMethod = new Set(['if', 'for', 'while', 'switch', 'catch', 'with', 'function', 'return', 'constructor', 'super', 'do', 'using', 'await', 'else']);
+const method = re(`^\\s+${mods}\\*?#?${word}\\s*(?:<[^>(]*>)?\\((?!\\s*(?:async\\s+)?function\\b)[^;]*\\)\\s*(?::[^={]+)?\\{`), field = re(`^\\s+${mods}#?${word}\\s*=\\s*(?:async\\s*)?(?:\\([^)]*\\)\\s*(?::[^=]+)?|[\\w$]+\\s*)=>`);
+const wide = re(`^(\\s+)${mods}\\*?#?${word}\\s*(?:<[^>(]*>)?\\([^)]*$`), several = re('^\\s*export\\s+(?:const|let|var)?\\s*\\{([^}]*)\\}');
+function more(lines, i) {
+  const l = lines[i], m = method.exec(l) ?? field.exec(l); if (m) return notMethod.has(m[1]) ? [] : [m[1]];
+  const w = wide.exec(l); if (w && !notMethod.has(w[2])) { const end = lines.slice(i + 1, i + 15).find((x) => x.startsWith(`${w[1]})`)); return end && /^\s*\)\s*(?::[^;]*)?\{\s*$/.test(end) ? [w[2]] : []; }
+  const s = several.exec(l); return s ? s[1].split(',').map((x) => x.split('=')[0].split(/\sas\s|:/).pop().trim()).filter((x) => re(`^${word}$`).test(x) && x !== 'default') : [];
+}
 /** Which files of this project a file loads. Only links that can be proven from the path. */
 function uses(path, text, all) {
   const out = new Set(), dir = posix.dirname(path);
@@ -46,7 +55,7 @@ export function build(root) {
     let size; try { const s = statSync(join(root, path)); if (!s.isFile()) continue; size = s.size; } catch { continue; }
     const kind = kinds.find(([k]) => k.test(path))?.[1], text = size < 400_000 && (kind || /\.(css|scss|html|md|jsonc?|ya?ml|toml|sh)$/.test(path)) ? readFileSync(join(root, path), 'utf8') : '';
     const lines = text ? text.split('\n') : [], names = [];
-    if (kind) lines.forEach((l, i) => { if (l.length < 500) for (const k of kind) { const m = k.exec(l); if (m && m[1].length < 81) { names.push([m[1], i + 1]); break; } } });
+    if (kind) lines.forEach((l, i) => { if (l.length < 500) for (const k of kind) { const m = k.exec(l); if (m && m[1].length < 81) { names.push([m[1], i + 1]); return; } } if (kind === js && l.length < 500) for (const x of more(lines, i)) if (x.length < 81) names.push([x, i + 1]); });
     out.push([path, lines.length, names, kind ? uses(path, text, all) : []]);
   }
   return out;
