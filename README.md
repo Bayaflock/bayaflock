@@ -19,7 +19,7 @@
 <p align="center"><a href="https://bayaflock.com/videos/#proof">All tests pass?</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/#cricket-review">Done! Or is it?</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/#save-tokens">Agents read too much</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/#rocket">Ready for launch?</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/">all twelve with sound</a></p>
 
 > **The goal:** one person can finish projects that used to need a team, without burning tokens, losing track or trusting blindly.
-> The app is an early version and free to try. Paid plans are not on sale yet.
+> The app is an early version and free to try. Paid projects are not on sale yet.
 
 ## Four problems, and what happens here
 
@@ -146,7 +146,7 @@ node ~/bayaflock.mjs --code YOUR-CODE     # BayaFlock shows the code under Machi
 
 **Does it replace Claude Code, Codex or Cursor?** No. They do the work. BayaFlock gives them the next task and brings the decisions to you.
 
-**What does it cost?** The free plan has 100 runs a month, one project and three agents. A run is one agent taking one task. You can [earn more runs](https://bayaflock.com/#earn): show the badge, invite somebody, write about what you build or report a bug. A critical text counts the same as a friendly one, and there is no reward for stars. AI models are paid to their makers.
+**What does it cost?** One project is free, with 100 runs a month and three agents. Each further project will cost $5 a month and bring 500 runs. Paid projects are not on sale yet. A run is one agent taking one task. You can [earn more runs](https://bayaflock.com/#earn): show the badge, invite somebody, write about what you build or report a bug. A critical text counts the same as a friendly one, and there is no reward for stars. AI models and Cloudflare are paid to their makers, and nothing is added on top.
 
 **Do I need to know how to code?** For the app, no. The map program runs in a terminal.
 
