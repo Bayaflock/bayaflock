@@ -33,7 +33,7 @@ The token numbers are a calculated example, not a promise: 10 tokens for each li
 
 <p align="center"><img src="images/phone.png" alt="Three screens of the app: home with the next step and projects as nests, the task list, and a real test result from a laptop" width="100%"></p>
 
-*Real screens with made-up sample data. A project is a nest that fills up while tasks get done. The laptop screen is rolling out now.*
+*Real screens with made-up sample data. A project is a nest that fills up while tasks get done.*
 
 ## How a big project stays easy
 
@@ -97,11 +97,34 @@ JavaScript, TypeScript, Vue, Svelte, Astro, Python, Go, Ruby, PHP, Java, C#, Kot
 
 </details>
 
+## Real test results from your own machine
+
+`runner.mjs` lets [BayaFlock](https://bayaflock.com) start commands that you allowed in one project folder, on a laptop, in VS Code or on a VPS. An agent can say "all tests pass". This program shows if that is true.
+
+```sh
+cd my-project
+curl -fsSLo ~/bayaflock.mjs https://bayaflock.com/runner.mjs
+node ~/bayaflock.mjs --code YOUR-CODE     # BayaFlock shows the code under Machines
+```
+
+- It opens every connection itself. No open ports, no SSH key for anybody.
+- BayaFlock sends the name `test`, never a command line. The list of commands stays in your home folder.
+- With Docker, a command gets a copy of the project without `.env` files. It cannot touch your real folder, has no internet unless you allow it, and stops after 10 minutes. Packages are downloaded in a step before, where no code of the project is started.
+- Tested with Docker on Linux. Windows, macOS, pnpm and yarn are still waiting for their first real test. Reports are welcome.
+- `.env` values and common kinds of keys are removed from the output. That is a safety net, not a promise, so tests should not print secrets.
+
+## Guides
+
+- [How to run several AI agents on one project](https://bayaflock.com/guides/run-multiple-ai-agents/)
+- [How to use fewer tokens with AI coding agents](https://bayaflock.com/guides/save-ai-tokens/)
+- [The AI agent says all tests pass. Is it true?](https://bayaflock.com/guides/check-ai-agent-work/)
+- [Build a phone app with AI agents and Expo](https://bayaflock.com/guides/build-phone-app-with-ai/)
+
 ## What is open and what is not
 
 | Part | Licence |
 |---|---|
-| Everything in this repository: map and usage programs, agent rules, documentation | [MIT](LICENSE). Use, change and sell it |
+| Everything in this repository: map, machine and usage programs, agent rules, documentation | [MIT](LICENSE). Use, change and sell it |
 | The BayaFlock app and website | Not open source, not published here |
 | The name BayaFlock and the bird | Not covered by the MIT licence. See [NAME.md](NAME.md) |
 
