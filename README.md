@@ -1,25 +1,64 @@
-<p align="center"><img src="images/bayaflock.png" alt="BayaFlock: spend your AI plan on building, not on wandering" width="100%"></p>
+<p align="center"><a href="https://bayaflock.com"><img src="images/bayaflock.png" alt="BayaFlock: one person, a whole flock of AI agents. A phone shows that an agent claims all tests pass, while the real result is 2 of 12 failed." width="100%"></a></p>
 
-<h1 align="center">BayaFlock</h1>
+<h1 align="center">BayaFlock: the command centre for your AI agents</h1>
 
-<p align="center"><b>Give every AI coding agent one task, a short brief and a map of the real code.</b><br>Fewer tokens. No side jobs. A map that says when a file does not exist.</p>
+<p align="center"><b>Turn an idea into small tasks. Give each AI agent one of them. See what the tests really say.</b><br>For Claude, ChatGPT, Codex, Cursor, VS Code and every agent that speaks MCP. You steer from your phone.</p>
 
-<p align="center">
-<a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-2f7d52" alt="Licence: MIT"></a>
-<img src="https://img.shields.io/badge/Node.js-20%2B-12402f" alt="Node.js 20 or newer">
-<img src="https://img.shields.io/badge/packages%20needed-0-ffd22e" alt="No packages needed">
-<img src="https://img.shields.io/badge/works%20with-MCP-c8321a" alt="Works with MCP">
-</p>
+<p align="center"><a href="https://bayaflock.com/app/"><img src="https://img.shields.io/badge/Start%20free-bayaflock.com-ffd22e?style=for-the-badge&labelColor=12402f" alt="Start free on bayaflock.com" height="42"></a></p>
 
-<p align="center"><a href="#try-the-code-map-in-one-minute">Try it</a> &nbsp;|&nbsp; <a href="#how-a-big-project-stays-easy">Big projects</a> &nbsp;|&nbsp; <a href="#why-agents-go-wrong-and-what-helps">Why it helps</a> &nbsp;|&nbsp; <a href="#the-app">The app</a> &nbsp;|&nbsp; <a href="#questions">Questions</a></p>
+<p align="center"><a href="#four-problems-and-what-happens-here">What it solves</a> &nbsp;|&nbsp; <a href="#what-you-save">Savings</a> &nbsp;|&nbsp; <a href="#how-a-big-project-stays-easy">Big projects</a> &nbsp;|&nbsp; <a href="#everything-it-does">Features</a> &nbsp;|&nbsp; <a href="#try-the-code-map-in-one-minute">Free tools</a> &nbsp;|&nbsp; <a href="#questions">Questions</a></p>
 
-AI coding agents drift into side jobs, read far too much code, and report files and functions that do not exist. BayaFlock keeps **Claude Code, Codex, Gemini CLI, Cursor** and other AI agents on one task at a time.
+> **The goal:** one person can finish projects that used to need a team, without burning tokens, losing track or trusting blindly.
+> The app is an early version and free to try. Paid plans are not on sale yet.
 
-> **Early version.** The two small programs in this repository work today. The BayaFlock app is not open to the public yet. Watch this repository to hear when it is.
+## Four problems, and what happens here
+
+<table>
+<tr><td width="50%"><img src="images/save.png" alt="They read too much. Here they get a short brief. 50,000 tokens to find the way alone, 9,000 with a brief and a code map." width="100%"></td><td width="50%"><img src="images/focus.png" alt="They wander off. Here they hold one task." width="100%"></td></tr>
+<tr><td><img src="images/truth.png" alt="They claim it works. Here your own machine checks. The agent writes: all tests pass. Your laptop says: 2 of 12 failed." width="100%"></td><td><img src="images/decide.png" alt="They need watching. Here they call you before risky steps." width="100%"></td></tr>
+</table>
+
+## What you save
+
+| | An agent alone | With BayaFlock |
+|---|---|---|
+| **Finding its way** in a project with 20,000 lines | about 50,000 tokens | about 9,000 tokens |
+| **Model for simple work** | often the most expensive one | each task has a level, so a small model can take it |
+| **Your answers** | asked again in every new chat | kept, and given to every agent whose task they fit |
+| **Work that "passes"** | you find out later | the real test result stands next to the claim |
+
+The token numbers are a calculated example, not a promise: 10 tokens for each line, a quarter of the code opened to find the way, against a brief of 300 tokens and 6 opened files. [Try it with your own numbers.](https://bayaflock.com/#saving)
+
+## See it
+
+<p align="center"><img src="images/phone.png" alt="Three screens of the app: home with the next step and projects as nests, the task list, and a real test result from a laptop" width="100%"></p>
+
+*Real screens with made-up sample data. A project is a nest that fills up while tasks get done. The laptop screen is rolling out now.*
+
+## How a big project stays easy
+
+Nobody can keep a hundred open tasks in mind. Here every task knows what it waits for and what it opens up. Finish one, and the next ones unlock.
+
+<p align="center"><img src="images/path.gif" alt="A sample project with 14 tasks. Three birds stand for three agents. When a task is done, its lines turn green and the tasks behind it unlock." width="100%"></p>
+
+1. **Split.** An idea becomes small tasks, each with a clear finish line.
+2. **Unlock.** Agents get only tasks that are ready, one each. Independent tasks run side by side.
+3. **Approve.** You see what changed, what was checked and what was not. Your yes opens the next step.
+
+## Everything it does
+
+| Plan | Build | Check | Run |
+|---|---|---|---|
+| Chat that turns ideas into tasks | Any agent through MCP or plain web calls | Real tests on your computer or VPS | Code in your GitHub, app in your Cloudflare |
+| Costs of the services before you build | Work levels for small and strong models | A second agent looks at the work | Payment keys never go into BayaFlock |
+| Ready plans for shops, bookings, courses, web apps and phone apps | Shared memory for all agents | Unknown file names are marked | Website watch and safety check |
+| Copy a whole project | Hundreds of models with your own OpenRouter account | Merge from your phone when no test has failed | Download everything at any time |
+
+AI can still make mistakes. BayaFlock makes them easier to catch before they count.
 
 ## Try the code map in one minute
 
-One file, no packages, no account. It needs Node.js 20 and Git.
+One file, no packages, no account. It needs Node.js 20 and Git, and it is free under the MIT licence.
 
 ```bash
 curl -O https://raw.githubusercontent.com/Bayaflock/bayaflock/main/map.mjs
@@ -58,47 +97,6 @@ JavaScript, TypeScript, Vue, Svelte, Astro, Python, Go, Ruby, PHP, Java, C#, Kot
 
 </details>
 
-## How a big project stays easy
-
-Nobody can keep a hundred open tasks in mind. In BayaFlock you do not have to. Every task knows what it waits for and what it opens up. Finish one, and the next ones unlock.
-
-<p align="center"><img src="images/path.gif" alt="A sample project with 14 tasks. Three birds stand for three agents. When a task is done, its lines turn green and the tasks behind it unlock." width="100%"></p>
-
-1. **Split.** An idea becomes small tasks, each with a clear finish line. Too big? Split it again.
-2. **Unlock.** Agents only get tasks that are ready, one each. Independent tasks run side by side.
-3. **Approve.** You see what changed, what was checked and what was not. Your yes opens the next step.
-
-## Why agents go wrong, and what helps
-
-| What goes wrong | What BayaFlock does |
-|---|---|
-| **Distraction.** The agent starts side jobs | One task at a time. No new task until this one is handed in |
-| **Made-up code.** It names files that do not exist | `find_code` says when something is missing. Once BayaFlock has the code map, hand-ins that name unknown files are marked for you |
-| **Wasted tokens.** It reads the whole project again | A short brief with the files to look at first |
-| **The same question twice** | Your answers and corrections are kept and passed to every agent whose task they fit |
-| **An expensive model for a small job** | Each task has a level, so simple work can go to a smaller model |
-| **Guessing.** A fact is missing | The agent asks you and stops |
-| **Marking its own work** | A second agent can check it. The builder cannot |
-| **Risky steps** | The agent must ask before it deploys, deletes, changes a live database or spends money |
-
-AI can still make mistakes. BayaFlock makes them easier to catch before they count.
-
-## The app
-
-**One chat for all agents.** Claude, ChatGPT and Codex answer in the project. Plans and findings become tasks only after your yes.
-
-![Project chat with a finding about failing tests in a pull request](images/chat.png)
-
-**Proof before approval.** This hand-in names a file that is not in the code map, so BayaFlock points it out.
-
-![Approval card with a warning that src/payments/stripe.ts is not in the code map](images/proof.png)
-
-**On your phone.** One next step on Home, the cost of what you build, and a team of models for simple and hard work.
-
-![Three phone screens: home with working agents, monthly cost of a project, and models for each kind of work](images/phone.png)
-
-*Screenshots show the real app with made-up sample data.*
-
 ## What is open and what is not
 
 | Part | Licence |
@@ -112,6 +110,8 @@ AI can still make mistakes. BayaFlock makes them easier to catch before they cou
 **Does it stop hallucinations?** Not completely; nothing does. It checks file names against your real code, makes agents say what they did not check, and leaves the last word to you.
 
 **Does it replace Claude Code, Codex or Cursor?** No. They do the work. BayaFlock gives them the next task and brings the decisions to you.
+
+**What does it cost?** The free plan has 100 runs a month, one project and three agents. A run is one agent taking one task. AI models are paid to their makers.
 
 **Do I need to know how to code?** For the app, no. The map program runs in a terminal.
 
