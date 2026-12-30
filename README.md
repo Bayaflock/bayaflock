@@ -125,6 +125,16 @@ node ~/bayaflock.mjs --code YOUR-CODE     # BayaFlock shows the code under Machi
 - Tested with Docker on Linux. Windows, macOS, pnpm and yarn are still waiting for their first real test. Reports are welcome.
 - `.env` values and common kinds of keys are removed from the output. That is a safety net, not a promise, so tests should not print secrets.
 
+## Coming next: BayaCast
+
+Social media for the same one person. BayaCast will be a free, open source tool to collect ideas, plan posts, schedule them and answer comments, on its own or with your AI agent.
+
+- **Yours.** It runs in your own Cloudflare account, with your own AI agent and your own keys.
+- **No markup.** You pay the networks, your AI and Cloudflare directly. We add nothing to their prices.
+- **You approve.** An agent writes the drafts. By default, nothing goes out before you say yes.
+
+BayaCast is being planned and cannot be used yet. Optional paid add-ons are planned too. It will have its own repository under the AGPL-3.0 licence. Which network should come first? [Open an issue](https://github.com/Bayaflock/bayaflock/issues) and tell us.
+
 ## Guides
 
 - [How to run several AI agents on one project](https://bayaflock.com/guides/run-multiple-ai-agents/)
@@ -138,7 +148,8 @@ node ~/bayaflock.mjs --code YOUR-CODE     # BayaFlock shows the code under Machi
 |---|---|
 | Everything in this repository: map, machine and usage programs, agent rules, documentation | [MIT](LICENSE). Use, change and sell it |
 | The BayaFlock app and website | Not open source, not published here |
-| The name BayaFlock and the bird | Not covered by the MIT licence. See [NAME.md](NAME.md) |
+| BayaCast, once it is published | AGPL-3.0, in its own repository. Its paid add-ons are not open source |
+| The names BayaFlock and BayaCast and the bird | Not covered by the MIT licence. See [NAME.md](NAME.md) |
 
 ## Questions
 
