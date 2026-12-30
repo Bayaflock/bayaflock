@@ -86,7 +86,7 @@ $ node map.mjs find createCheckout
 and names with spaces. If it is none of these, do not assume it exists.
 ```
 
-Then copy [AGENTS.md](AGENTS.md) into your project. It tells your agent to look in the map first, do one task and report what it did not check.
+Then copy [AGENTS.md](AGENTS.md) into your project. It tells your agent to look in the map first, do one task and report what it did not check. [STAGES.md](STAGES.md) has one short card for each stage of a project, from idea to growth. Add only the card that fits today.
 
 **Your code stays on your computer.** The map holds file paths, line counts and names of functions. Files that usually hold secrets are left out.
 
