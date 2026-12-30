@@ -52,7 +52,7 @@ Nobody can keep a hundred open tasks in mind. Here every task knows what it wait
 | Chat that turns ideas into tasks | Any agent through MCP or plain web calls | Real tests on your computer or VPS | Code in your GitHub, app in your Cloudflare |
 | Costs of the services before you build | Work levels for small and strong models | A second agent looks at the work | Payment keys never go into BayaFlock |
 | Ready plans for shops, bookings, courses, web apps and phone apps | Shared memory for all agents | Unknown file names are marked | Website watch and safety check |
-| Copy a whole project | Hundreds of models with your own OpenRouter account | Merge from your phone when no test has failed | Download everything at any time |
+| Copy a whole project | Plan drafts and answers from models in your own OpenRouter account | Merge from your phone when no test has failed | Download everything at any time |
 
 AI can still make mistakes. BayaFlock makes them easier to catch before they count.
 
