@@ -8,6 +8,10 @@
 
 <p align="center"><a href="#four-problems-and-what-happens-here">What it solves</a> &nbsp;|&nbsp; <a href="#what-you-save">Savings</a> &nbsp;|&nbsp; <a href="#how-a-big-project-stays-easy">Big projects</a> &nbsp;|&nbsp; <a href="#everything-it-does">Features</a> &nbsp;|&nbsp; <a href="#try-the-code-map-in-one-minute">Free tools</a> &nbsp;|&nbsp; <a href="#questions">Questions</a></p>
 
+<p align="center"><a href="https://bayaflock.com/#film"><img src="images/film.gif" alt="Film: an AI agent says that all tests pass. Then the owner's own laptop runs them: 2 of 12 fail. The agent fixes them, and 12 of 12 pass." width="100%"></a></p>
+
+<p align="center"><b>Agents promise. Your own computer proves.</b><br><a href="https://bayaflock.com/#film">Watch the whole film with sound, 1:41</a>. Real app and real test runs, with a made-up project. The agent in the film follows a script.</p>
+
 > **The goal:** one person can finish projects that used to need a team, without burning tokens, losing track or trusting blindly.
 > The app is an early version and free to try. Paid plans are not on sale yet.
 
