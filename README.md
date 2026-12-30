@@ -12,6 +12,12 @@
 
 <p align="center"><b>Agents promise. Your own computer proves.</b><br><a href="https://bayaflock.com/#film">Watch the whole film with sound, 1:41</a>. Real app and real test runs, with a made-up project. The agent in the film follows a script.</p>
 
+## Short on time? 30 seconds each
+
+<p align="center"><a href="https://bayaflock.com/videos/"><img src="images/reels.gif" alt="Four short videos next to each other: an agent claims that all tests pass, a cricket umpire reviews the word done, a page of code that agents read too much of, and a rocket that waits for everybody to say go." width="100%"></a></p>
+
+<p align="center"><a href="https://bayaflock.com/videos/#proof">All tests pass?</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/#cricket-review">Done! Or is it?</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/#save-tokens">Agents read too much</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/#rocket">Ready for launch?</a> &nbsp;|&nbsp; <a href="https://bayaflock.com/videos/">all twelve with sound</a></p>
+
 > **The goal:** one person can finish projects that used to need a team, without burning tokens, losing track or trusting blindly.
 > The app is an early version and free to try. Paid plans are not on sale yet.
 
@@ -56,6 +62,7 @@ Nobody can keep a hundred open tasks in mind. Here every task knows what it wait
 | Chat that turns ideas into tasks | Any agent through MCP or plain web calls | Real tests on your computer or VPS | Code in your GitHub, app in your Cloudflare |
 | Costs of the services before you build | Work levels for small and strong models | A second agent looks at the work | Payment keys never go into BayaFlock |
 | Ready plans for shops, bookings, courses, web apps and phone apps | Shared memory for all agents | Unknown file names are marked | Website watch and safety check |
+| Search in projects, decisions and chats | One look at your week: finished tasks, real tests, saved reading | A list of devices that are signed in | A progress page you can send to a customer |
 | Copy a whole project | Plan drafts and answers from models in your own OpenRouter account | Merge from your phone when no test has failed | Download everything at any time |
 
 AI can still make mistakes. BayaFlock makes them easier to catch before they count.
@@ -113,7 +120,8 @@ node ~/bayaflock.mjs --code YOUR-CODE     # BayaFlock shows the code under Machi
 
 - It opens every connection itself. No open ports, no SSH key for anybody.
 - BayaFlock sends the name `test`, never a command line. The list of commands stays in your home folder.
-- With Docker, a command gets a copy of the project without `.env` files. It cannot touch your real folder, has no internet unless you allow it, and stops after 10 minutes. Packages are downloaded in a step before, where no code of the project is started.
+- With Docker, a command gets a copy of the project without `.env` files. It cannot touch your real folder, has no internet unless you allow it, and stops after 10 minutes. Packages are downloaded in a step before, where no code of the project is started. Files that could choose another compiler or package tool are taken away for that step.
+- In a repository with several packages, only the folder you connected is tested.
 - Tested with Docker on Linux. Windows, macOS, pnpm and yarn are still waiting for their first real test. Reports are welcome.
 - `.env` values and common kinds of keys are removed from the output. That is a safety net, not a promise, so tests should not print secrets.
 
@@ -138,7 +146,7 @@ node ~/bayaflock.mjs --code YOUR-CODE     # BayaFlock shows the code under Machi
 
 **Does it replace Claude Code, Codex or Cursor?** No. They do the work. BayaFlock gives them the next task and brings the decisions to you.
 
-**What does it cost?** The free plan has 100 runs a month, one project and three agents. A run is one agent taking one task. AI models are paid to their makers.
+**What does it cost?** The free plan has 100 runs a month, one project and three agents. A run is one agent taking one task. You can [earn more runs](https://bayaflock.com/#earn): show the badge, invite somebody, write about what you build or report a bug. A critical text counts the same as a friendly one, and there is no reward for stars. AI models are paid to their makers.
 
 **Do I need to know how to code?** For the app, no. The map program runs in a terminal.
 

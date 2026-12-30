@@ -84,7 +84,8 @@ function* folderFiles() {
 }
 /** The same for a commit. It reads the stored files directly, so no setting in the branch can hide tests or start anything. */
 function* commitFiles(sha) {
-  const t = git(folder, 'ls-tree', '-r', '-z', '--full-tree', sha); if (t === null) throw new Error('The branch could not be read.');
+  // Only the connected folder, also when it is one part of a larger repository.
+  const part = (git(folder, 'rev-parse', '--show-prefix') ?? '').replace(/\/$/, ''), t = git(folder, 'ls-tree', '-r', '-z', '--full-tree', part ? `${sha}:${part}` : sha); if (t === null) throw new Error(part ? `The branch has no folder "${part}".` : 'The branch could not be read.');
   for (const l of t.split('\0').filter(Boolean)) {
     const [, mode, type, id, name] = /^(\d+) (\w+) (\w+)\t([\s\S]+)$/.exec(l) ?? []; if (type !== 'blob' || !wanted(name)) continue;
     const r = spawnSync('git', ['cat-file', 'blob', id], { cwd: folder, maxBuffer: 500e6 }); if (r.status !== 0) throw new Error(`${name} could not be read.`);
@@ -128,9 +129,11 @@ const volumes = (start) => (spawnSync('docker', ['volume', 'ls', '-q', '--filter
 const drop = async (v) => { for (let i = 0; i < 5 && !quiet('volume', 'rm', '-f', v); i++) await new Promise((r) => setTimeout(r, 1000)); trash.delete(v); };
 /** One container. It never gets a folder of this computer, only storages of its own. The project is in /box/work, tools are beside it. */
 function box(image, mounts, line, network, more = {}) {
-  const name = `${ID}-${Date.now()}`, e = { CI: '1', HOME: '/tmp', COREPACK_HOME: '/box/tools/corepack', COREPACK_ENABLE_DOWNLOAD_PROMPT: '0', CARGO_HOME: '/box/tools/cargo', GOMODCACHE: '/box/tools/go', EXPO_NO_TELEMETRY: '1', YARN_IGNORE_PATH: '1', YARN_ENABLE_SCRIPTS: 'false', YARN_NODE_LINKER: 'node-modules' };
+  const name = `${ID}-${Date.now()}`, e = { CI: '1', HOME: '/tmp', COREPACK_HOME: '/box/tools/corepack', COREPACK_ENABLE_DOWNLOAD_PROMPT: '0', COREPACK_ENV_FILE: '0', COREPACK_ENABLE_UNSAFE_CUSTOM_URLS: '0', CARGO_HOME: '/box/tools/cargo', GOMODCACHE: '/box/tools/go', EXPO_NO_TELEMETRY: '1', YARN_IGNORE_PATH: '1', YARN_ENABLE_SCRIPTS: 'false', YARN_NODE_LINKER: 'node-modules' };
   return start('docker', ['run', '--rm', ...(more.input ? ['-i'] : []), '--name', name, '--network', network ? 'bridge' : 'none', '--memory', '2g', '--cpus', '2', '--pids-limit', '512', '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', ...Object.entries(e).flatMap(([k, v]) => ['-e', `${k}=${v}`]), ...mounts.flatMap((m) => ['-v', m]), '-w', '/box/work', image, 'sh', '-c', `export PATH="/box/tools/bin:$PATH"; ${line}`], { ...more, box: name });
 }
+// These files could name a program of the branch as the compiler or package tool. They are taken away before the step with internet and come back for the test.
+const CALM = "find . -name node_modules -prune -o \\( -name rust-toolchain -o -name rust-toolchain.toml -o -name .corepack.env \\) -exec rm -rf {} + ; ";
 async function inDocker(c, x, sha) {
   const image = x.image ?? IMAGE, locks = ['package.json', 'package-lock.json', 'pnpm-lock.yaml', 'yarn.lock', 'requirements.txt', 'pyproject.toml', 'Cargo.toml', 'Cargo.lock', 'go.mod', 'go.sum'];
   let list; try { list = [...(sha ? commitFiles(sha) : folderFiles())]; } catch (e) { return { code: 125, out: e.message }; }
@@ -141,7 +144,7 @@ async function inDocker(c, x, sha) {
   try {
     if (x.prepare && !(volumes(deps).length && (await box(image, [`${deps}:/deps:ro`], 'test -f /deps/ready', false)).code === 0)) {
       if (!sha) for (const v of volumes(`${ID}-deps-`)) await drop(v);
-      for (const [line, online, more] of [['tar -xof -', false, { input }], [x.prepare, true], [/^npm /.test(x.prepare) ? 'npm rebuild || true' : 'true', false], ['echo ok > /box/ready', false]]) { const p = await box(image, [`${deps}:/box`], line, online, more); if (p.code) { await drop(deps); return { code: p.code, out: `Getting the packages ready failed: ${line}\n${p.out}` }; } }
+      for (const [line, online, more] of [['tar -xof -', false, { input }], [`${CALM}${x.prepare}`, true], [/^npm /.test(x.prepare) ? 'npm rebuild || true' : 'true', false], ['echo ok > /box/ready', false]]) { const p = await box(image, [`${deps}:/box`], line, online, more); if (p.code) { await drop(deps); return { code: p.code, out: `Getting the packages ready failed: ${line}\n${p.out}` }; } }
     }
     const u = await box(image, [`${run}:/box`, ...(x.prepare ? [`${deps}:/deps:ro`] : [])], `${x.prepare ? "cp -a /deps/. /box/ && find /box/work -name node_modules -prune -o ! -type d -exec rm -f {} + && " : ''}tar -xof -`, false, { input });
     if (u.code) return { code: u.code, out: `The copy could not be made.\n${u.out}` };
